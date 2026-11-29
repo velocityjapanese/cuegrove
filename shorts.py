@@ -148,8 +148,9 @@ def _overlay(meta, track_title, out_path, wave_path=None):
           (250, 247, 240, 255), anchor="ma", tracking=4)
     sub = (meta.get("subgenre_label") or "Melodic House").upper()
     style = (meta.get("console_style_label") or "Noir Copper").upper()
-    _text(d, (SHORT_W / 2, 162), f"{sub}  ·  {style} CONSOLE",
-          _font("sans", 15), (210, 178, 142, 240), anchor="ma", tracking=2.0)
+    layout = (meta.get("console_layout_label") or "Club Standard").upper()
+    _text(d, (SHORT_W / 2, 162), f"{sub}  ·  {style}  ·  {layout}",
+          _font("sans", 14), (210, 178, 142, 240), anchor="ma", tracking=1.6)
 
     # kicker
     kicker = "45 SEC LIVE CUT"

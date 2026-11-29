@@ -234,6 +234,33 @@ def draw_knot(draw, cx, cy, r, angle_deg, accent, label=None, style=None):
              label_col + (210,), anchor="ma", tracking=0.8)
 
 
+def _draw_tonearm(canvas, x, y, style, pal):
+    """A subtle S-shaped tonearm for the vinyl-booth deck variant."""
+    d = ImageDraw.Draw(canvas)
+    px, py = x + 178, y + 205
+    # pivot
+    d.ellipse((_s(px - 13), _s(py - 13), _s(px + 13), _s(py + 13)),
+              fill=style["knob_bottom"] + (255,), outline=style["edge"] + (190,),
+              width=_s(1))
+    d.ellipse((_s(px - 6), _s(py - 6), _s(px + 6), _s(py + 6)),
+              fill=style["knob_top"] + (255,))
+    # counterweight
+    d.ellipse((_s(px - 24), _s(py - 7), _s(px - 12), _s(py + 5)),
+              fill=shade(style["edge"], 0.6) + (255,))
+    arm = [(px, py), (x + 220, y + 225), (x + 280, y + 245), (x + 334, y + 286)]
+    for a, b in zip(arm, arm[1:]):
+        line(d, (a[0], a[1], b[0], b[1]), (176, 184, 198, 245), 3)
+        line(d, (a[0], a[1] - 1, b[0], b[1] - 1), (240, 244, 250, 120), 1)
+    # headshell
+    hx, hy = arm[-1]
+    d.polygon([(_s(hx - 5), _s(hy - 4)), (_s(hx + 10), _s(hy)),
+               (_s(hx + 4), _s(hy + 11))], fill=pal["accent"] + (210,))
+    d.line((_s(hx + 8), _s(hy + 10), _s(hx + 15), _s(hy + 15)),
+           fill=(230, 234, 242, 200), width=_s(1))
+    text(d, (px - 2, py - 29), "VINYL", load_font("sans", 5),
+         style["sublabel"] + (180,), anchor="ma", tracking=1.2)
+
+
 def _draw_hardware_trim(canvas, box, style, pal, radius):
     """Style-specific hardware: wooden cheeks, neon edges, chrome bars."""
     x, y, w, h = box
@@ -539,8 +566,9 @@ def _draw_brand(canvas, pal, section, timeline, style):
          (245, 248, 255, 255), tracking=3)
     sub = timeline.get("subgenre_label", "MELODIC HOUSE").upper()
     sty = timeline.get("console_style_label", "OBSIDIAN")
-    text(draw, (lx + size + 17, ly + 34), f"{sub}  ·  {sty} CONSOLE",
-         load_font("sans", 8), pal["accent"] + (220,), tracking=2.0)
+    lay = timeline.get("console_layout_label", "Club Standard").upper()
+    text(draw, (lx + size + 17, ly + 34), f"{sub}  ·  {sty}  ·  {lay}",
+         load_font("sans", 8), pal["accent"] + (220,), tracking=1.8)
 
     # centre: current movement
     cx = W / 2
@@ -678,7 +706,7 @@ def _draw_wave_preview(draw, box, analysis, sec, pal, active):
 
 
 def _draw_deck(canvas, deck, section, is_active, pal, analysis, timeline, next_sec,
-               style):
+               style, layout="club"):
     x, y, w, h = deck_origin(deck) + (DECK_A["w"], DECK_A["h"])
     draw = ImageDraw.Draw(canvas)
     accent = pal["deck_a"] if deck == "A" else pal["deck_b"]
@@ -792,6 +820,9 @@ def _draw_deck(canvas, deck, section, is_active, pal, analysis, timeline, next_s
          load_font("sans", 6.5), accent + (190,) if is_active else (120, 128, 144, 140),
          anchor="ma", tracking=0.8)
 
+    if layout == "vinyl":
+        _draw_tonearm(canvas, x, y, style, pal)
+
     # play / cue / loop / beat
     play = deck_global(deck, DECK_PLAY)
     cue = deck_global(deck, DECK_CUE)
@@ -871,7 +902,7 @@ def _draw_deck(canvas, deck, section, is_active, pal, analysis, timeline, next_s
 # ---------------------------------------------------------------------------
 # Mixer
 # ---------------------------------------------------------------------------
-def _draw_mixer(canvas, section, pal, timeline, style):
+def _draw_mixer(canvas, section, pal, timeline, style, layout="club"):
     x, y, w, h = MIXER["x"], MIXER["y"], MIXER["w"], MIXER["h"]
     draw = ImageDraw.Draw(canvas)
     accent = pal["accent"]
@@ -900,8 +931,9 @@ def _draw_mixer(canvas, section, pal, timeline, style):
          load_font("sans", 11), (240, 245, 255, 255))
     text(draw, (x + mx + 12, y + my + 40),
          f"{timeline.get('subgenre_label', 'Melodic House').upper()}  ·  "
-         f"{timeline.get('console_style_label', 'Obsidian').upper()} CONSOLE",
-         load_font("sans", 5.5), (168, 178, 194, 200), tracking=1.2)
+         f"{timeline.get('console_style_label', 'Obsidian').upper()}  ·  "
+         f"{timeline.get('console_layout_label', 'Club Standard').upper()}",
+         load_font("sans", 5.2), (168, 178, 194, 200), tracking=1.0)
     text(draw, (x + mx + 12, y + my + 55), f"{section['key'].upper()}  ·  {section['bpm']} BPM",
          load_font("sans", 6.5), accent2 + (215,), tracking=1.0)
     text(draw, (x + mx + 12, y + my + 70), f"SESSION {int(timeline.get('episode', 1)):02d}  ·  TRACK {section['index'] + 1:02d}/{len(timeline['sections']):02d}",
@@ -943,18 +975,23 @@ def _draw_mixer(canvas, section, pal, timeline, style):
             draw_knot(draw, x + cx + cw / 2, y + cy + 96 + j * 44, 14,
                       -25 + j * 22, col, label, style)
         draw_knot(draw, x + cx + cw / 2, y + cy + 242, 16, 10, col, "FILTER", style)
-        # fader scale
+        # level control: rotary knob on the rotary booth, linear fader otherwise
         fx = x + cx + cw / 2
         fy = y + cy + 285
         fh = 94
-        rrect(draw, (fx - 2, fy, 4, fh), 2, fill=(6, 7, 10, 255),
-              outline=style["edge"] + (160,), width=1)
-        for k in range(9):
-            yy = fy + fh * k / 8
-            draw.line((_s(fx - 9), _s(yy), _s(fx - 4), _s(yy)),
-                      fill=style["sublabel"] + (120,), width=_s(1))
-        text(draw, (fx, y + cy + 390), "LEVEL", load_font("sans", 5),
-             style["sublabel"] + (185,), anchor="ma", tracking=0.8)
+        if layout == "rotary":
+            draw_knot(draw, fx, fy + 42, 24, 22, col, "LEVEL", style)
+            text(draw, (fx, fy + 82), "ROTARY", load_font("sans", 4.8),
+                 style["sublabel"] + (170,), anchor="ma", tracking=1.2)
+        else:
+            rrect(draw, (fx - 2, fy, 4, fh), 2, fill=(6, 7, 10, 255),
+                  outline=style["edge"] + (160,), width=1)
+            for k in range(9):
+                yy = fy + fh * k / 8
+                draw.line((_s(fx - 9), _s(yy), _s(fx - 4), _s(yy)),
+                          fill=style["sublabel"] + (120,), width=_s(1))
+            text(draw, (fx, y + cy + 390), "LEVEL", load_font("sans", 5),
+                 style["sublabel"] + (185,), anchor="ma", tracking=0.8)
 
     # VU meters
     for side, vu in (("A", MIX_VU_A), ("B", MIX_VU_B)):
@@ -1070,14 +1107,15 @@ def build_static(section, timeline, analysis, out_path):
     spill = spill.filter(ImageFilter.GaussianBlur(_s(46)))
     canvas.alpha_composite(spill)
 
+    layout = timeline.get("console_layout", "club")
     next_sec = timeline["sections"][(section["index"] + 1) % len(timeline["sections"])]
     _draw_deck(canvas, "A", section, section["deck"] == "A", pal, analysis, timeline,
                next_sec if section["deck"] != "A" else timeline["sections"][min(
-                   len(timeline["sections"]) - 1, section["index"] + 1)], style)
+                   len(timeline["sections"]) - 1, section["index"] + 1)], style, layout)
     _draw_deck(canvas, "B", section, section["deck"] == "B", pal, analysis, timeline,
                next_sec if section["deck"] != "B" else timeline["sections"][min(
-                   len(timeline["sections"]) - 1, section["index"] + 1)], style)
-    _draw_mixer(canvas, section, pal, timeline, style)
+                   len(timeline["sections"]) - 1, section["index"] + 1)], style, layout)
+    _draw_mixer(canvas, section, pal, timeline, style, layout)
 
     # raised booth fascia under the decks
     draw = ImageDraw.Draw(canvas)

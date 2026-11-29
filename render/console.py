@@ -289,6 +289,7 @@ class ConsoleFrames:
         self.frames_n = int(section["frames"])
         self.pal = C(section["palette"])
         self.active = section["deck"]
+        self.layout = timeline.get("console_layout", "club")
         self.rng = np.random.default_rng(seed + section["index"] * 9973)
         self.base = np.array(Image.open(base_path).convert("RGB"))
         self.deck_a = deck_parts("A")
@@ -426,10 +427,12 @@ class ConsoleFrames:
         pos_b_prev = 1 - pos_a_prev
         pos_a = pos_a_prev + (pos_a_now - pos_a_prev) * fade
         pos_b = pos_b_prev + (pos_b_now - pos_b_prev) * fade
-        for side, pos, geo in (("A", pos_a, self.fader_a), ("B", pos_b, self.fader_b)):
-            x, top, h = geo
-            cy = top + (1 - pos) * (h - 16) + 8
-            _paste_rgba(frame, self.fader_cap, x - 14, cy - 8, 1.0)
+        if self.layout != "rotary":
+            for side, pos, geo in (("A", pos_a, self.fader_a),
+                                   ("B", pos_b, self.fader_b)):
+                x, top, h = geo
+                cy = top + (1 - pos) * (h - 16) + 8
+                _paste_rgba(frame, self.fader_cap, x - 14, cy - 8, 1.0)
         # crossfader -1 (A) .. +1 (B)
         cpos_prev = -1.0 if prev == "A" else 1.0
         cpos_now = -1.0 if self.active == "A" else 1.0

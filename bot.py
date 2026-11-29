@@ -30,7 +30,7 @@ HISTORY_FILE = os.path.join(OUTPUT_DIR, "longform_history.json")
 
 def generate_longform_video(minutes=15, seed=None, title=None, output_filename=None,
                             resume=False, workers=2, avoid_titles=None,
-                            console_style=None, subgenre=None):
+                            console_style=None, subgenre=None, console_layout=None):
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(WORK_DIR, exist_ok=True)
@@ -48,7 +48,7 @@ def generate_longform_video(minutes=15, seed=None, title=None, output_filename=N
     titles = {h.get("title") for h in history if h.get("title")} | set(avoid_titles or ())
     comp = compose(minutes, seed=seed, output_dir=OUTPUT_DIR, base_name=base_name,
                    avoid_titles=titles, console_style=console_style,
-                   subgenre=subgenre)
+                   subgenre=subgenre, console_layout=console_layout)
     set_title = title or comp["title"]
     timeline = json.load(open(comp["timeline_path"], encoding="utf-8"))
     sections = timeline["sections"]
@@ -108,6 +108,8 @@ def generate_longform_video(minutes=15, seed=None, title=None, output_filename=N
         "subgenre_label": timeline.get("subgenre_label"),
         "console_style": timeline.get("console_style"),
         "console_style_label": timeline.get("console_style_label"),
+        "console_layout": timeline.get("console_layout"),
+        "console_layout_label": timeline.get("console_layout_label"),
         "sections": sections,
         "chapters": comp["chapters"],
         "attribution": (
@@ -217,6 +219,7 @@ def main():
                                         "neon", "noir_copper", "bone_burgundy",
                                         "graphite_ice"])
     ap.add_argument("--subgenre", choices=list(SUBGENRES))
+    ap.add_argument("--layout", choices=["club", "rotary", "vinyl"])
     ap.add_argument("--smoke", action="store_true")
     args = ap.parse_args()
 
@@ -226,7 +229,8 @@ def main():
 
     generate_longform_video(minutes=args.minutes, title=args.title, seed=args.seed,
                             output_filename=args.output, workers=args.workers,
-                            console_style=args.style, subgenre=args.subgenre)
+                            console_style=args.style, subgenre=args.subgenre,
+                            console_layout=args.layout)
 
 
 if __name__ == "__main__":

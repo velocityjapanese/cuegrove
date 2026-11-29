@@ -86,6 +86,7 @@ def main():
         sys.exit("Channel title does not match --confirm-channel; aborting.")
 
     description = _read(args.description_file)
+    description = description[:1000]
     keywords = _keywords(args.keywords_file)
     print(f"Description chars: {len(description)} | keywords: {keywords}")
     if not args.apply:

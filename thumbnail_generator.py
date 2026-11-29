@@ -201,7 +201,8 @@ def create_thumbnail(video_path, output_thumb_path, minutes=None, episode=None,
         x -= 9
     subgenre = (meta.get("subgenre_label") or "Melodic House").upper()
     console = (meta.get("console_style_label") or "Obsidian").upper()
-    _text(d, (TW - 46, 74), f"EP. {episode:02d}  ·  {console} CONSOLE",
+    layout = (meta.get("console_layout_label") or "Club Standard").upper()
+    _text(d, (TW - 46, 74), f"EP. {episode:02d}  ·  {layout}",
           _font("sans", 10), (214, 220, 232, 210), anchor="ra", tracking=1.2)
 
     # text block

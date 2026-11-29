@@ -88,6 +88,8 @@ def main():
         "subgenre_label": timeline.get("subgenre_label"),
         "console_style": timeline.get("console_style"),
         "console_style_label": timeline.get("console_style_label"),
+        "console_layout": timeline.get("console_layout"),
+        "console_layout_label": timeline.get("console_layout_label"),
         "sections": sections,
         "chapters": chapters,
         "attribution": (

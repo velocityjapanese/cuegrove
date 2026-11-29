@@ -26,6 +26,12 @@ No sample packs, soundfonts or FluidSynth are required.
   noir copper, bone burgundy, graphite ice, walnut studio and retro brass,
   with obsidian, chrome and neon available as alternates. Different booths get
   different LED walls, speaker cabinets, materials and hardware details.
+- Three hardware layouts: **Club Standard** (linear mixer), **Rotary Booth**
+  (large rotary level controls) and **Vinyl Booth** (tonearm and vinyl deck
+  detail). Layouts rotate independently of the colour finish.
+- Every long-form upload also creates a **45-second vertical YouTube Short**
+  from the peak/drop, with its own branded vertical layout and a link back to
+  the full set.
 - 1280×720 thumbnail, chapter timestamps, policy-safe SEO copy
 - Optional YouTube + Facebook publishing with history tracking
 
@@ -41,10 +47,13 @@ specific render:
 python bot.py --minutes 15 --style noir_copper --subgenre melodic_house
 python bot.py --minutes 15 --style neon --subgenre techno
 python bot.py --minutes 15 --style studio --subgenre deep_house
+python bot.py --minutes 15 --style noir_copper --layout rotary --subgenre techno
+python bot.py --minutes 15 --style retro --layout vinyl --subgenre lofi_house
 ```
 
 Console finishes: `noir_copper`, `bone_burgundy`, `graphite_ice`, `studio`,
 `retro`, `obsidian`, `chrome`, `neon`.
+Hardware layouts: `club`, `rotary`, `vinyl`.
 Subgenres: `melodic_house`, `deep_house`, `progressive`, `lofi_house`,
 `garage`, `techno`, `breakbeat`, `electro`.
 
@@ -160,6 +169,7 @@ YouTube has no API for the avatar; upload that image in Studio.
 | `render/console.py` | Per-frame animation streamed into ffmpeg |
 | `render/master.py` | Section concat, audio tail/outro, mux, hero frame |
 | `thumbnail_generator.py` | 1280×720 thumbnail from a real frame |
+| `shorts.py` | 45-second vertical Short from the peak/drop + upload |
 | `auto_pipeline.py` | Render → thumbnail → SEO → YouTube/Facebook |
 | `publish_youtube.py` | OAuth upload + custom thumbnail |
 | `publish_facebook.py` | Resumable Facebook Page upload |
@@ -182,7 +192,12 @@ swing and waveform pixel is locked to the music.
 - Swing, humanised timing, sidechain pumping, tempo-synced stereo delays,
   convolution hall reverb and −14 LUFS loudness normalisation
 - The seed space is effectively unlimited: 8 subgenres × 8 console finishes ×
-  5 role templates × generated harmony × patterns × keys × palettes
+  3 hardware layouts x 5 role templates × generated harmony × patterns × keys × palettes
+
+- Every uploaded 15-minute set also generates one branded 45-second vertical
+  Short, linked back to the full video
+- No repeated seeds or set titles: `published_videos.json` is checked before
+  each render, so the same music cannot be published twice
 
 ## Automated publishing
 

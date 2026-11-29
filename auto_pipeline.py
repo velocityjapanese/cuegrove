@@ -251,7 +251,7 @@ def should_publish_to_youtube(force_yt=None):
 
 
 def run_pipeline(minutes=15, force_yt=None, dry_run=False, video_path=None,
-                 console_style=None, subgenre=None):
+                 console_style=None, subgenre=None, console_layout=None):
     print("\n" + "=" * 70)
     print(f"[{CHANNEL_NAME.upper()}] LIVE CONSOLE LONG-FORM PIPELINE")
     print(f"target: {minutes} min | channel: {CHANNEL_NAME}")
@@ -294,7 +294,7 @@ def run_pipeline(minutes=15, force_yt=None, dry_run=False, video_path=None,
         video_path = generate_longform_video(
             minutes=minutes, seed=seed, output_filename=out_name,
             avoid_titles=used_titles, console_style=console_style,
-            subgenre=subgenre)
+            subgenre=subgenre, console_layout=console_layout)
         print(f"[TIME] render finished in {(time.time() - started) / 60:.1f} min")
 
     meta = load_render_meta(video_path)
@@ -422,6 +422,7 @@ if __name__ == "__main__":
     vid = None
     style = None
     sub = None
+    layout = None
     if "--force-yt" in sys.argv:
         force = True
     elif "--skip-yt" in sys.argv:
@@ -435,5 +436,7 @@ if __name__ == "__main__":
             style = sys.argv[i + 1]
         elif arg == "--subgenre" and i + 1 < len(sys.argv):
             sub = sys.argv[i + 1]
+        elif arg == "--layout" and i + 1 < len(sys.argv):
+            layout = sys.argv[i + 1]
     run_pipeline(minutes=mins, force_yt=force, dry_run=dry, video_path=vid,
-                 console_style=style, subgenre=sub)
+                 console_style=style, subgenre=sub, console_layout=layout)

@@ -49,6 +49,13 @@ SECTION_LABELS = {
     "peak": "Peak Time", "outro": "Outro",
 }
 
+CONSOLE_LAYOUTS = {
+    "club": "Club Standard",
+    "rotary": "Rotary Booth",
+    "vinyl": "Vinyl Booth",
+}
+LAYOUT_WEIGHTS = [5, 3, 2]
+
 # ---------------------------------------------------------------------------
 # Subgenres. The seed picks one per set; every one has its own tempo range,
 # drum grammar, bass articulation, chord rhythm and swing.
@@ -335,7 +342,8 @@ def _add_drum(drums, start, name, vel=100, pan=0.0, dur=0.0):
     })
 
 
-def _build_plan(rng, target_minutes, console_style=None, subgenre=None):
+def _build_plan(rng, target_minutes, console_style=None, subgenre=None,
+                console_layout=None):
     cycles = max(1, int(round(target_minutes / 15.0)))
     role_seq = []
     for _ in range(cycles):
@@ -352,6 +360,8 @@ def _build_plan(rng, target_minutes, console_style=None, subgenre=None):
                     "studio", "retro"]
     style_key = (console_style if console_style in STYLE_ORDER
                  else rng.choices(daily_styles, weights=[4, 3, 3, 1, 1])[0])
+    layout_key = (console_layout if console_layout in CONSOLE_LAYOUTS
+                  else rng.choices(list(CONSOLE_LAYOUTS), weights=LAYOUT_WEIGHTS)[0])
 
     tonic_name = rng.choice(["A", "D", "E", "F", "G", "Bb", "C", "B"])
     tonic = TONIC_PC[tonic_name]
@@ -397,6 +407,7 @@ def _build_plan(rng, target_minutes, console_style=None, subgenre=None):
             "energy": role["energy"], "title": titles[i],
             "key_name": f"{_pc_name(sec_tonic)} {sec_mode}",
             "subgenre": sub_key, "console_style": style_key,
+            "console_layout": layout_key,
         })
 
     # Keep the total duration honest: absorb rounding drift in the outro.
@@ -408,7 +419,7 @@ def _build_plan(rng, target_minutes, console_style=None, subgenre=None):
     if abs(adjust) >= 8:
         last["bars"] = max(16, last["bars"] + adjust)
 
-    return tonic_name, mode, sections, sub_key, style_key
+    return tonic_name, mode, sections, sub_key, style_key, layout_key
 
 
 def _pc_name(pc):
@@ -716,7 +727,8 @@ def _generate_section(section, rng, notes, drums, section_start, global_offset):
 
 
 def compose(target_minutes=15, seed=None, output_dir=None, base_name=None,
-            avoid_titles=(), console_style=None, subgenre=None):
+            avoid_titles=(), console_style=None, subgenre=None,
+            console_layout=None):
     if seed is None:
         seed = random.SystemRandom().randrange(1, 2 ** 31)
     rng = random.Random(seed)
@@ -724,8 +736,9 @@ def compose(target_minutes=15, seed=None, output_dir=None, base_name=None,
     os.makedirs(output_dir, exist_ok=True)
     base_name = base_name or f"cuegrove_{seed}"
 
-    tonic_name, mode, sections, sub_key, style_key = _build_plan(
-        rng, target_minutes, console_style=console_style, subgenre=subgenre)
+    tonic_name, mode, sections, sub_key, style_key, layout_key = _build_plan(
+        rng, target_minutes, console_style=console_style, subgenre=subgenre,
+        console_layout=console_layout)
     set_title = _make_set_title(rng, avoid_titles)
     base_bpm = int(round(sum(s["bpm"] for s in sections) / len(sections)))
 
@@ -784,6 +797,8 @@ def compose(target_minutes=15, seed=None, output_dir=None, base_name=None,
         "subgenre_label": SUBGENRES[sub_key]["label"],
         "console_style": style_key,
         "console_style_label": CONSOLE_STYLES[style_key]["label"],
+        "console_layout": layout_key,
+        "console_layout_label": CONSOLE_LAYOUTS[layout_key],
         "duration": round(total_sec, 3),
         "fps": FPS,
         "sections": timeline_sections,
@@ -795,9 +810,9 @@ def compose(target_minutes=15, seed=None, output_dir=None, base_name=None,
         json.dump(timeline, f, separators=(",", ":"))
 
     print(f"[compose] seed={seed}  {set_title}  "
-          f"({SUBGENRES[sub_key]['label']} · {CONSOLE_STYLES[style_key]['label']} console · "
-          f"{len(sections)} movements, {len(notes)} notes, "
-          f"{len(drums)} drum hits, {total_sec/60:.1f} min)")
+          f"({SUBGENRES[sub_key]['label']} · {CONSOLE_STYLES[style_key]['label']} "
+          f"{CONSOLE_LAYOUTS[layout_key]} · {len(sections)} movements, "
+          f"{len(notes)} notes, {len(drums)} drum hits, {total_sec/60:.1f} min)")
 
     return {
         "seed": seed,
@@ -808,6 +823,8 @@ def compose(target_minutes=15, seed=None, output_dir=None, base_name=None,
         "subgenre_label": SUBGENRES[sub_key]["label"],
         "console_style": style_key,
         "console_style_label": CONSOLE_STYLES[style_key]["label"],
+        "console_layout": layout_key,
+        "console_layout_label": CONSOLE_LAYOUTS[layout_key],
         "timeline_path": timeline_path,
         "chapters": chapters,
         "sections": timeline_sections,
@@ -824,6 +841,7 @@ if __name__ == "__main__":
     sd = None
     style = None
     sub = None
+    layout = None
     if "--minutes" in sys.argv:
         mins = int(sys.argv[sys.argv.index("--minutes") + 1])
     if "--seed" in sys.argv:
@@ -832,5 +850,7 @@ if __name__ == "__main__":
         style = sys.argv[sys.argv.index("--style") + 1]
     if "--subgenre" in sys.argv:
         sub = sys.argv[sys.argv.index("--subgenre") + 1]
+    if "--layout" in sys.argv:
+        layout = sys.argv[sys.argv.index("--layout") + 1]
     compose(mins, sd, base_name=f"preview_{sd or 'auto'}",
-            console_style=style, subgenre=sub)
+            console_style=style, subgenre=sub, console_layout=layout)
