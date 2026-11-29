@@ -69,13 +69,15 @@ def get_published_history():
 
 
 def save_published_entry(video_file, yt_id=None, fb_id=None, title="", chapters=None,
-                         seed=None, piece_title=None):
+                         seed=None, piece_title=None, short_id=None):
     history = get_published_history()
     page_id = os.getenv("FB_PAGE_ID", "")
     entry = {
         "video_file": os.path.basename(video_file),
         "youtube_id": yt_id,
         "youtube_url": f"https://youtu.be/{yt_id}" if yt_id else None,
+        "short_id": short_id,
+        "short_url": f"https://youtu.be/{short_id}" if short_id else None,
         "facebook_id": fb_id,
         "facebook_url": f"https://www.facebook.com/{page_id}/videos/{fb_id}" if (fb_id and page_id) else None,
         "title": title,
@@ -357,6 +359,29 @@ def run_pipeline(minutes=15, force_yt=None, dry_run=False, video_path=None,
     else:
         print("\n>>> [4/5] YouTube upload skipped per schedule")
 
+    short_id = None
+    if yt_video_id and os.getenv("UPLOAD_SHORTS", "true").lower() not in ("false", "0", "no"):
+        print("\n>>> [4b/5] creating 45-second vertical Short...")
+        try:
+            from shorts import create_short, upload_short
+            meta_path = os.path.splitext(video_path)[0] + "_meta.json"
+            if not os.path.exists(meta_path):
+                meta_path = os.path.join(
+                    FINAL_EXPORT_DIR,
+                    os.path.basename(os.path.splitext(video_path)[0]) + "_meta.json")
+            if not os.path.exists(meta_path):
+                meta_path = os.path.join(OUTPUT_DIR, f"_short_meta_{timestamp}.json")
+                with open(meta_path, "w", encoding="utf-8") as f:
+                    json.dump(meta, f, ensure_ascii=False)
+            short_path = os.path.join(OUTPUT_DIR, f"CueGrove_Short_{timestamp}.mp4")
+            create_short(video_path, meta_path, short_path, 45)
+            short_id, short_title, _ = upload_short(
+                short_path, yt_video_id, song_title, meta)
+            if short_id:
+                print(f"🎉 Short: https://youtu.be/{short_id}")
+        except Exception as e:
+            print(f"[SHORT NOTE] {e}")
+
     fb_video_id = None
     print("\n>>> [5/5] uploading to Facebook...")
     try:
@@ -370,7 +395,7 @@ def run_pipeline(minutes=15, force_yt=None, dry_run=False, video_path=None,
     if yt_video_id or fb_video_id:
         save_published_entry(video_path, yt_id=yt_video_id, fb_id=fb_video_id,
                              title=title, chapters=chapters, seed=seed,
-                             piece_title=song_title)
+                             piece_title=song_title, short_id=short_id)
     else:
         print("[LOG] nothing published; no history entry")
 
@@ -380,6 +405,8 @@ def run_pipeline(minutes=15, force_yt=None, dry_run=False, video_path=None,
     print(f"thumb: {thumb_path}")
     if yt_video_id:
         print(f"YouTube: https://youtu.be/{yt_video_id}")
+    if short_id:
+        print(f"Short  : https://youtu.be/{short_id}")
     print(f"[TIME] {(time.time() - started)/60:.1f} min")
     print("=" * 70 + "\n")
 
