@@ -37,7 +37,10 @@ GEN_API = "https://gen.pollinations.ai"
 
 from bot import generate_longform_video
 from thumbnail_generator import create_thumbnail
-from publish_youtube import upload_to_youtube, set_video_thumbnail, validate_youtube_credentials
+from publish_youtube import (
+    add_short_link, set_video_thumbnail, upload_to_youtube,
+    validate_youtube_credentials,
+)
 from publish_facebook import upload_to_facebook, get_facebook_credentials
 
 _TIME_CLAIM_RE = re.compile(r"(\d+)\s*[- ]?\s*(hours?|hrs?|h|minutes?|mins?)\b", re.IGNORECASE)
@@ -379,6 +382,7 @@ def run_pipeline(minutes=15, force_yt=None, dry_run=False, video_path=None,
                 short_path, yt_video_id, song_title, meta)
             if short_id:
                 print(f"🎉 Short: https://youtu.be/{short_id}")
+                add_short_link(yt_video_id, short_id)
         except Exception as e:
             print(f"[SHORT NOTE] {e}")
 

@@ -30,8 +30,9 @@ No sample packs, soundfonts or FluidSynth are required.
   (large rotary level controls) and **Vinyl Booth** (tonearm and vinyl deck
   detail). Layouts rotate independently of the colour finish.
 - Every long-form upload also creates a **45-second vertical YouTube Short**
-  from the peak/drop, with its own branded vertical layout and a link back to
-  the full set.
+  from the peak/drop, built on a dedicated **1080x1920 portrait console** (its
+  own deck, jog, mixer, pads, VU meters, scrolling waveform and spectrum) with a
+  link back to the full set. Nothing is cropped from the 16:9 video.
 - 1280×720 thumbnail, chapter timestamps, policy-safe SEO copy
 - Optional YouTube + Facebook publishing with history tracking
 
@@ -71,8 +72,8 @@ so the LEDs, waveform and hardware never fight each other.
 
 - 15-minute melodic-house set on the Noir Copper console:
   `FINAL_EXPORTED_VIDEOS/CueGrove_15min_NoirCopper_20261129_210224.mp4`
-- First 45-second vertical Short:
-  https://youtu.be/yVo3B7ZM-Sk
+- First 45-second vertical Short (portrait console):
+  https://youtu.be/ddt_K3rpbwA
 - Vinyl Booth 4-minute preview:
   `output/CueGrove_3min_20261130_031550.mp4`
 - Colourway stills: `output/cw_noir_copper_ember_v2.png`,
@@ -174,6 +175,7 @@ YouTube has no API for the avatar; upload that image in Studio.
 | `render/master.py` | Section concat, audio tail/outro, mux, hero frame |
 | `thumbnail_generator.py` | 1280×720 thumbnail from a real frame |
 | `shorts.py` | 45-second vertical Short from the peak/drop + upload |
+| `render/short_console.py` | dedicated 1080x1920 portrait console renderer |
 | `auto_pipeline.py` | Render → thumbnail → SEO → YouTube/Facebook |
 | `publish_youtube.py` | OAuth upload + custom thumbnail |
 | `publish_facebook.py` | Resumable Facebook Page upload |
@@ -199,7 +201,8 @@ swing and waveform pixel is locked to the music.
   3 hardware layouts x 5 role templates × generated harmony × patterns × keys × palettes
 
 - Every uploaded 15-minute set also generates one branded 45-second vertical
-  Short, linked back to the full video
+  Short on its own portrait console, linked back to the full video and back
+  from the full video's description
 - No repeated seeds or set titles: `published_videos.json` is checked before
   each render, so the same music cannot be published twice
 

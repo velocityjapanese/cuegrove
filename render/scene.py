@@ -191,8 +191,9 @@ def paste_glow(canvas, cx, cy, size, color, strength=1.0, screen=False):
     gy = int(round(_s(cy) - gs / 2))
     if screen:
         region = canvas.crop((gx, gy, gx + gs, gy + gs)).convert("RGB")
-        base = np.array(region, dtype=np.uint16)
-        add = np.array(spr.convert("RGB"), dtype=np.uint16)
+        base = np.array(region, dtype=np.float32)
+        arr = np.array(spr, dtype=np.float32)
+        add = arr[..., :3] * (arr[..., 3:4] / 255.0)
         out = np.clip(base + add, 0, 255).astype(np.uint8)
         canvas.paste(Image.fromarray(out, "RGB").convert("RGBA"), (gx, gy))
     else:

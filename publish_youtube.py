@@ -174,6 +174,30 @@ def upload_to_youtube(video_path, title, description, tags=None, category_id="10
     return video_id
 
 
+def add_short_link(video_id, short_id):
+    """Append the Short URL to a long-form video's description once."""
+    if not video_id or not short_id:
+        return False
+    youtube = get_authenticated_service()
+    try:
+        items = youtube.videos().list(part="snippet", id=video_id).execute().get("items", [])
+        if not items:
+            return False
+        snippet = items[0]["snippet"]
+        stem = f"45-second Short: https://youtu.be/{short_id}"
+        desc = snippet.get("description", "")
+        if stem not in desc:
+            desc = (desc.rstrip() + "\n\n" + stem)[:5000]
+            snippet["description"] = desc
+            youtube.videos().update(
+                part="snippet", body={"id": video_id, "snippet": snippet}).execute()
+        print("[youtube] Short link added to the full set")
+        return True
+    except Exception as e:
+        print(f"[youtube] Short link update failed: {e}")
+        return False
+
+
 def set_video_thumbnail(video_id, thumbnail_path):
     if not os.path.exists(thumbnail_path):
         print(f"[youtube] thumbnail missing: {thumbnail_path}")
