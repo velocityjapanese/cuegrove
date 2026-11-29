@@ -71,6 +71,10 @@ so the LEDs, waveform and hardware never fight each other.
 
 - 15-minute melodic-house set on the Noir Copper console:
   `FINAL_EXPORTED_VIDEOS/CueGrove_15min_NoirCopper_20261129_210224.mp4`
+- First 45-second vertical Short:
+  https://youtu.be/yVo3B7ZM-Sk
+- Vinyl Booth 4-minute preview:
+  `output/CueGrove_3min_20261130_031550.mp4`
 - Colourway stills: `output/cw_noir_copper_ember_v2.png`,
   `output/cw_bone_burgundy_rose_v2.png`,
   `output/cw_graphite_ice_aurora_v2.png`

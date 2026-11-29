@@ -209,7 +209,7 @@ def create_short(video_path, meta_path, out_path, seconds=SHORT_SECONDS):
         f"[0:v]crop=1200:800:{crop_x}:260,scale=1080:720:flags=lanczos[con];"
         "[bg][con]overlay=0:430[base];"
         "[base][1:v]overlay=0:0:shortest=1,"
-        f"fade=t=in:st=0:d=0.5,fade=t=out:st={fade_out:.2f}:d=0.9,"
+        f"fade=t=out:st={fade_out:.2f}:d=0.9,"
         "format=yuv420p[v]"
     )
     cmd = [
