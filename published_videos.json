@@ -1,0 +1,43 @@
+[
+  {
+    "video_file": "CueGrove_15min_NoirCopper_20261129_210224.mp4",
+    "youtube_id": "Fw32Px9Os7w",
+    "youtube_url": "https://youtu.be/Fw32Px9Os7w",
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic House Mix | Tidal Departures · Live DJ Console Set (1080p)",
+    "piece_title": "Tidal Departures",
+    "seed": 808080,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Cosmic Daydream — E aeolian"
+      },
+      {
+        "time": "01:52",
+        "title": "02 · Distant Bloom — B ionian"
+      },
+      {
+        "time": "04:30",
+        "title": "03 · Burning Night Shift — A aeolian"
+      },
+      {
+        "time": "06:53",
+        "title": "04 · Lunar Empire — G aeolian"
+      },
+      {
+        "time": "09:27",
+        "title": "05 · Solar District — D aeolian"
+      },
+      {
+        "time": "11:18",
+        "title": "06 · Paris First Light — C dorian"
+      },
+      {
+        "time": "13:37",
+        "title": "07 · Midnight Waves — E ionian"
+      }
+    ],
+    "timestamp": "2026-11-29T16:33:54.888792+00:00"
+  }
+]
