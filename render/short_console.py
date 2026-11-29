@@ -6,7 +6,6 @@ spectrum and a 45-second scrolling waveform. Every layer that should move is
 animated from the audio of the exact Short clip.
 """
 import collections
-import json
 import math
 import os
 import subprocess
@@ -870,7 +869,6 @@ class ShortFrames:
         frame[280:282, 50:50 + int((SW - 100) * prog)] = self.pal["accent"]
 
     def frames(self):
-        from render.console import _add_rgba
         for i in range(self.frames_n):
             frame = self.base.copy()
             self._wave(frame, i)
