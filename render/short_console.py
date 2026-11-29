@@ -520,8 +520,10 @@ def _chrome(canvas, meta, section, style, pal):
               fill=(120, 128, 144, 35), width=_s(1))
 
     # bottom CTA
-    _text(draw, (SW / 2, 1668), "FULL 15-MINUTE SET",
-          _font("sans", 30), (250, 247, 240, 255), anchor="ma", tracking=1.4)
+    cta = meta.get("short_cta") or "FULL 15-MINUTE SET"
+    cta_size = 26 if len(cta) > 20 else 30
+    _text(draw, (SW / 2, 1668), cta,
+          _font("sans", cta_size), (250, 247, 240, 255), anchor="ma", tracking=1.4)
     _text(draw, (SW / 2, 1714), "LINK IN DESCRIPTION",
           _font("sans", 16), pal["accent"] + (235,), anchor="ma", tracking=2.0)
     draw.line((_s(330), _s(1760), _s(SW - 330), _s(1760)),

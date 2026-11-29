@@ -1,10 +1,10 @@
-# CueGrove - Live DJ Console Long-Form Bot
+# CueGrove - Live DJ Console Long-Form + Shorts Bot
 
-A self-contained long-form YouTube generator for **original electronic DJ sets**.
-A seeded composer writes a continuous set, a custom synth engine renders every
-sound, and a 1080p renderer animates a realistic two-deck DJ console in sync
-with the audio. Then the pipeline creates a thumbnail, chapters and SEO
-metadata and can upload directly to YouTube and Facebook.
+A self-contained YouTube system for **original electronic DJ sets**: a daily
+long-form set on the horizontal console, plus a separate daily 45-second Short
+on a dedicated portrait console. A seeded composer writes the music, a custom
+synth engine renders every sound, and the renderers animate both consoles in
+sync with the audio.
 
 No sample packs, soundfonts or FluidSynth are required.
 
@@ -29,10 +29,10 @@ No sample packs, soundfonts or FluidSynth are required.
 - Three hardware layouts: **Club Standard** (linear mixer), **Rotary Booth**
   (large rotary level controls) and **Vinyl Booth** (tonearm and vinyl deck
   detail). Layouts rotate independently of the colour finish.
-- Every long-form upload also creates a **45-second vertical YouTube Short**
-  from the peak/drop, built on a dedicated **1080x1920 portrait console** (its
-  own deck, jog, mixer, pads, VU meters, scrolling waveform and spectrum) with a
-  link back to the full set. Nothing is cropped from the 16:9 video.
+- A separate daily **45-second vertical YouTube Short**, built on a dedicated
+  **1080x1920 portrait console** (its own deck, jog, mixer, pads, VU meters,
+  scrolling waveform and spectrum). Shorts are their own original mini-sets,
+  not crops of the long-form video.
 - 1280×720 thumbnail, chapter timestamps, policy-safe SEO copy
 - Optional YouTube + Facebook publishing with history tracking
 
@@ -50,6 +50,9 @@ python bot.py --minutes 15 --style neon --subgenre techno
 python bot.py --minutes 15 --style studio --subgenre deep_house
 python bot.py --minutes 15 --style noir_copper --layout rotary --subgenre techno
 python bot.py --minutes 15 --style retro --layout vinyl --subgenre lofi_house
+
+python short_pipeline.py --minutes 3
+python short_pipeline.py --minutes 3 --layout rotary --subgenre techno --dry-run
 ```
 
 Console finishes: `noir_copper`, `bone_burgundy`, `graphite_ice`, `studio`,
@@ -174,8 +177,9 @@ YouTube has no API for the avatar; upload that image in Studio.
 | `render/console.py` | Per-frame animation streamed into ffmpeg |
 | `render/master.py` | Section concat, audio tail/outro, mux, hero frame |
 | `thumbnail_generator.py` | 1280×720 thumbnail from a real frame |
-| `shorts.py` | 45-second vertical Short from the peak/drop + upload |
+| `shorts.py` | Short section picker + YouTube Short upload |
 | `render/short_console.py` | dedicated 1080x1920 portrait console renderer |
+| `short_pipeline.py` | standalone Short: compose -> synth -> portrait cut |
 | `auto_pipeline.py` | Render → thumbnail → SEO → YouTube/Facebook |
 | `publish_youtube.py` | OAuth upload + custom thumbnail |
 | `publish_facebook.py` | Resumable Facebook Page upload |
@@ -200,18 +204,25 @@ swing and waveform pixel is locked to the music.
 - The seed space is effectively unlimited: 8 subgenres × 8 console finishes ×
   3 hardware layouts x 5 role templates × generated harmony × patterns × keys × palettes
 
-- Every uploaded 15-minute set also generates one branded 45-second vertical
-  Short on its own portrait console, linked back to the full video and back
-  from the full video's description
-- No repeated seeds or set titles: `published_videos.json` is checked before
-  each render, so the same music cannot be published twice
+- A separate daily Shorts workflow composes a fresh three-minute original set,
+  synthesises it, and publishes only the 45-second peak cut on the portrait
+  console
+- No repeated seeds or set titles: `published_videos.json` and
+  `published_shorts.json` are combined before each render, so long-form and
+  Shorts cannot reuse the same music
 
 ## Automated publishing
 
-`.github/workflows/daily_pipeline.yml` runs the full pipeline daily on GitHub
-Actions. Add the secrets from `.env.example`, then trigger the workflow
-manually once to verify the OAuth token. Artifacts include the hero frame,
-thumbnail and chapters even when upload is skipped.
+Two independent GitHub Actions workflows:
+
+- `.github/workflows/daily_pipeline.yml` - long-form only, daily at 09:00 UTC
+- `.github/workflows/daily_shorts.yml` - standalone Short only, daily at 15:00 UTC
+
+Add the secrets from `.env.example`, then trigger each workflow manually once
+to verify the OAuth token. Long-form artifacts include the hero frame,
+thumbnail and chapters; Shorts artifacts include the 45-second MP4, thumbnail
+and metadata. A failed or skipped Short run never blocks the long-form job, and
+vice versa.
 
 ## Notes
 

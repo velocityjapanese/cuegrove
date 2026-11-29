@@ -1,4 +1,4 @@
-name: CueGrove Daily Live Console Set
+name: CueGrove Daily Long-Form Set
 
 on:
   schedule:
@@ -38,7 +38,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: cuegrove-daily
+  group: cuegrove-longform
   cancel-in-progress: false
 
 jobs:
@@ -123,7 +123,7 @@ jobs:
         timeout-minutes: 15
         run: python bot.py --smoke --seed 42
 
-      - name: Run automation pipeline
+      - name: Run long-form automation pipeline
         if: ${{ github.event.inputs.smoke != 'true' && github.event.inputs.validate_youtube != 'true' }}
         timeout-minutes: 110
         env:

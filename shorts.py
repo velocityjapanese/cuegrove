@@ -2,8 +2,9 @@
 
 Each Short is built on a dedicated 1080x1920 DJ console (not a crop of the
 horizontal video): its own deck, jog wheel, mixer, pads, VU meters, scrolling
-waveform and live spectrum. Audio comes from the peak of the matching long-form
-set, so the Short always sounds like the full video it links to.
+waveform and live spectrum. The standalone Shorts workflow feeds this renderer
+from its own original mini-set; the helpers also accept a long-form set when a
+matched cut is wanted.
 """
 import argparse
 import json
@@ -62,7 +63,7 @@ def create_short(video_path, meta_path, out_path, seconds=SHORT_SECONDS):
     return out_path
 
 
-def upload_short(short_path, long_video_id, set_title, meta):
+def upload_short(short_path, long_video_id, set_title, meta, channel_url=None):
     from publish_youtube import upload_to_youtube
 
     section = _pick_section(meta)
@@ -70,9 +71,15 @@ def upload_short(short_path, long_video_id, set_title, meta):
     sub = (meta.get("subgenre_label") or "Melodic House").lower()
     title = f"{track_title} · 45s {sub.title()} Live Cut | {CHANNEL_NAME} #Shorts"
     title = title[:100]
+    if long_video_id:
+        body = (f"45-second live cut from \"{set_title}\" on the {CHANNEL_NAME} "
+                f"console.\n\nFull 15-minute set: https://youtu.be/{long_video_id}")
+    else:
+        body = (f"45-second original live cut from \"{set_title}\" on the "
+                f"{CHANNEL_NAME} portrait console.\n\n"
+                f"More full sets: {channel_url or 'https://www.youtube.com/@cuegrove'}")
     desc = (
-        f"45-second live cut from \"{set_title}\" on the {CHANNEL_NAME} console.\n\n"
-        f"Full 15-minute set: https://youtu.be/{long_video_id}\n\n"
+        f"{body}\n\n"
         f"#Shorts #{sub.replace(' ', '')} #djset #housemusic #electronicmusic "
         f"#cuegrove #livemix #djconsole\n\n"
         "Original music and visuals. Every sound is synthesised from scratch."
