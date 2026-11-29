@@ -278,8 +278,6 @@ def _deck(canvas, meta, section, active_deck, style, pal):
 
     # jog platter
     _jog(canvas, x, y, style, pal, layout)
-    if layout == "vinyl":
-        _tonearm(canvas, style, pal)
 
     # left-side controls
     scene.draw_knot(draw, 112, 700, 28, 24, pal["accent"], "GAIN", style)
@@ -699,6 +697,16 @@ class ShortFrames:
             (JOG_R * 2 + 8, JOG_R * 2 + 8), Image.Resampling.LANCZOS), dtype=np.uint8)
         self.ring_cache = {}
         self.ring_glow = make_ring_glow(self.pal["accent"])
+        self.tonearm = None
+        self.tonearm_xy = (0, 0)
+        if self.meta.get("console_layout") == "vinyl":
+            arm = Image.new("RGBA", (SW * S, SH * S), (0, 0, 0, 0))
+            _tonearm(arm, self.style, self.pal)
+            arm = arm.resize((SW, SH), Image.Resampling.LANCZOS)
+            box = arm.getbbox()
+            if box:
+                self.tonearm = np.array(arm.crop(box), dtype=np.uint8)
+                self.tonearm_xy = (box[0], box[1])
         self.pad_sprite = make_pad_sprite(self.pal["accent"], PAD_W, PAD_H)
         self.fader_cap = make_fader_cap(28, 16, self.pal["accent"])
         self.cross_cap = make_fader_cap(22, 18, self.pal["accent2"])
@@ -867,6 +875,9 @@ class ShortFrames:
             frame = self.base.copy()
             self._wave(frame, i)
             self._ring(frame, i)
+            if self.tonearm is not None:
+                _paste(frame, self.tonearm, self.tonearm_xy[0],
+                       self.tonearm_xy[1], 1.0)
             self._pads(frame, i)
             self._vu(frame, i)
             self._faders(frame, i)
