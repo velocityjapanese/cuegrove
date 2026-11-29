@@ -30,6 +30,7 @@ PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "output")
 FINAL_EXPORT_DIR = os.path.join(os.path.dirname(PROJECT_DIR), "FINAL_EXPORTED_VIDEOS")
 PUBLISHED_LOG = os.path.join(PROJECT_DIR, "published_videos.json")
+SHORTS_LOG = os.path.join(PROJECT_DIR, "published_shorts.json")
 
 CHANNEL_NAME = (os.getenv("CHANNEL_NAME") or "CueGrove").strip() or "CueGrove"
 POLLINATIONS_KEY = (os.getenv("POLLINATIONS_API_KEY") or "").strip()
@@ -66,6 +67,17 @@ def get_published_history():
         except Exception:
             return []
     return []
+
+
+def get_standalone_short_seeds():
+    if os.path.exists(SHORTS_LOG):
+        try:
+            with open(SHORTS_LOG, encoding="utf-8") as f:
+                return {e.get("seed") for e in json.load(f)
+                        if e.get("seed") is not None}
+        except Exception:
+            return set()
+    return set()
 
 
 def save_published_entry(video_file, yt_id=None, fb_id=None, title="", chapters=None,

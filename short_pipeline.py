@@ -75,14 +75,14 @@ def _save_short(entry):
         json.dump(history, f, indent=2, ensure_ascii=False)
 
 
-def _thumbnail(short_path, thumb_path):
+def _frame(short_path, frame_path):
     res = subprocess.run(
         [FFMPEG, "-y", "-v", "error", "-ss", "20", "-i", short_path,
-         "-frames:v", "1", "-q:v", "2", thumb_path],
+         "-frames:v", "1", "-q:v", "2", frame_path],
         capture_output=True, text=True)
-    if res.returncode != 0 or not os.path.exists(thumb_path):
-        raise RuntimeError("Short thumbnail failed:\n" + res.stderr[-1500:])
-    return thumb_path
+    if res.returncode != 0 or not os.path.exists(frame_path):
+        raise RuntimeError("Short frame extraction failed:\n" + res.stderr[-1500:])
+    return frame_path
 
 
 def run(minutes=SOURCE_MINUTES, dry_run=False, seed=None,
@@ -141,7 +141,7 @@ def run(minutes=SOURCE_MINUTES, dry_run=False, seed=None,
     thumb_path = short_path.replace(".mp4", "_thumb.jpg")
     print("\n>>> [2/4] rendering portrait console...")
     render_portrait(audio_path, meta, short_path, start, section, SHORT_SECONDS)
-    _thumbnail(short_path, thumb_path)
+    _frame(short_path, thumb_path)
 
     meta_path = short_path.replace(".mp4", "_meta.json")
     with open(meta_path, "w", encoding="utf-8") as f:
