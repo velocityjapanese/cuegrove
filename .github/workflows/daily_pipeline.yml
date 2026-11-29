@@ -28,6 +28,11 @@ on:
         required: false
         default: false
         type: boolean
+      validate_youtube:
+        description: 'Validate the YouTube token only (no render, no upload)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -108,13 +113,18 @@ jobs:
             exit 1
           fi
 
+      - name: Validate YouTube credentials
+        if: ${{ github.event.inputs.validate_youtube == 'true' }}
+        timeout-minutes: 5
+        run: python publish_youtube.py --validate
+
       - name: Render smoke test
         if: ${{ github.event.inputs.smoke == 'true' }}
         timeout-minutes: 15
         run: python bot.py --smoke --seed 42
 
       - name: Run automation pipeline
-        if: ${{ github.event.inputs.smoke != 'true' }}
+        if: ${{ github.event.inputs.smoke != 'true' && github.event.inputs.validate_youtube != 'true' }}
         timeout-minutes: 110
         env:
           UPLOAD_YOUTUBE: ${{ steps.schedule_check.outputs.should_upload }}
