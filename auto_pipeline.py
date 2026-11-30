@@ -80,6 +80,17 @@ def get_standalone_short_seeds():
     return set()
 
 
+def get_standalone_short_titles():
+    if os.path.exists(SHORTS_LOG):
+        try:
+            with open(SHORTS_LOG, encoding="utf-8") as f:
+                return {e.get("piece_title") for e in json.load(f)
+                        if e.get("piece_title")}
+        except Exception:
+            return set()
+    return set()
+
+
 def save_published_entry(video_file, yt_id=None, fb_id=None, title="", chapters=None,
                          seed=None, piece_title=None, short_id=None):
     history = get_published_history()
@@ -292,8 +303,10 @@ def run_pipeline(minutes=15, force_yt=None, dry_run=False, video_path=None,
         print(f"\n>>> [1/5] rendering {minutes}-minute console set...")
         out_name = f"CueGrove_{minutes}min_{timestamp}.mp4"
         history = get_published_history()
-        used_titles = {e.get("piece_title") for e in history if e.get("piece_title")}
-        used_seeds = {e.get("seed") for e in history if e.get("seed") is not None}
+        used_titles = ({e.get("piece_title") for e in history if e.get("piece_title")}
+                       | get_standalone_short_titles())
+        used_seeds = ({e.get("seed") for e in history if e.get("seed") is not None}
+                      | get_standalone_short_seeds())
         seed = None
         for _ in range(200):
             candidate = random.SystemRandom().randrange(1, 2 ** 31)
