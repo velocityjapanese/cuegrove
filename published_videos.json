@@ -41,5 +41,44 @@
     "timestamp": "2026-11-29T16:33:54.888792+00:00",
     "short_id": "ddt_K3rpbwA",
     "short_url": "https://youtu.be/ddt_K3rpbwA"
+  },
+  {
+    "video_file": "CueGrove_15min_20261130_215237.mp4",
+    "youtube_id": "7xRjGVLHmHE",
+    "youtube_url": "https://youtu.be/7xRjGVLHmHE",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Future Garage Mix | Lucid Drives · Live DJ Console Set (1080p)",
+    "piece_title": "Lucid Drives",
+    "seed": 356480551,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Electric Open Skies — C dorian"
+      },
+      {
+        "time": "02:13",
+        "title": "02 · Golden Low Tide — G dorian"
+      },
+      {
+        "time": "05:05",
+        "title": "03 · Golden First Light — F dorian"
+      },
+      {
+        "time": "07:59",
+        "title": "04 · Ocean After Hours — Eb dorian"
+      },
+      {
+        "time": "10:01",
+        "title": "05 · Tokyo Rooms — Bb dorian"
+      },
+      {
+        "time": "13:23",
+        "title": "06 · Midnight Rooms — Ab aeolian"
+      }
+    ],
+    "timestamp": "2026-11-30T22:01:11.520501+00:00"
   }
 ]
