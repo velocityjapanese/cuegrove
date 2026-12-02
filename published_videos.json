@@ -80,5 +80,48 @@
       }
     ],
     "timestamp": "2026-11-30T22:01:11.520501+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261202_063458.mp4",
+    "youtube_id": "rP4YMMGM3AE",
+    "youtube_url": "https://youtu.be/rP4YMMGM3AE",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Progressive House Mix | Afterglow Nights · Live DJ Console Set (1080p)",
+    "piece_title": "Afterglow Nights",
+    "seed": 1118397077,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Amber Circuit — Bb aeolian"
+      },
+      {
+        "time": "01:48",
+        "title": "02 · Nova Low Tide — F aeolian"
+      },
+      {
+        "time": "04:08",
+        "title": "03 · Static Silhouette — Eb aeolian"
+      },
+      {
+        "time": "06:44",
+        "title": "04 · Tokyo Circuit — C# aeolian"
+      },
+      {
+        "time": "09:35",
+        "title": "05 · Paris Horizon — Ab aeolian"
+      },
+      {
+        "time": "11:11",
+        "title": "06 · Burning Motion — F# aeolian"
+      },
+      {
+        "time": "13:40",
+        "title": "07 · Ivory Current — Bb aeolian"
+      }
+    ],
+    "timestamp": "2026-12-02T06:41:32.731503+00:00"
   }
 ]
