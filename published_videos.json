@@ -123,5 +123,48 @@
       }
     ],
     "timestamp": "2026-12-02T06:41:32.731503+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261203_105514.mp4",
+    "youtube_id": "tveZ_kIAuvQ",
+    "youtube_url": "https://youtu.be/tveZ_kIAuvQ",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic House Mix | Nightfall Frequencies · Live DJ Console Set (1080p)",
+    "piece_title": "Nightfall Frequencies",
+    "seed": 1786513204,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Distant Lights — G aeolian"
+      },
+      {
+        "time": "01:52",
+        "title": "02 · Distant Circuit — D aeolian"
+      },
+      {
+        "time": "04:12",
+        "title": "03 · Satin Lights — C aeolian"
+      },
+      {
+        "time": "07:02",
+        "title": "04 · Crystal Night Shift — Bb aeolian"
+      },
+      {
+        "time": "09:38",
+        "title": "05 · Ocean Fever — F aeolian"
+      },
+      {
+        "time": "11:14",
+        "title": "06 · Paris After Hours — Eb dorian"
+      },
+      {
+        "time": "13:45",
+        "title": "07 · Satin Current — G dorian"
+      }
+    ],
+    "timestamp": "2026-12-03T11:02:04.739118+00:00"
   }
 ]
