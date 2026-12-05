@@ -209,5 +209,44 @@
       }
     ],
     "timestamp": "2026-12-04T17:46:59.304174+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261205_174031.mp4",
+    "youtube_id": "Ewb0goTG7jA",
+    "youtube_url": "https://youtu.be/Ewb0goTG7jA",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic House Mix | Midnight Sessions · Live DJ Console Set (1080p)",
+    "piece_title": "Midnight Sessions",
+    "seed": 1273633234,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Endless Horizon — B aeolian"
+      },
+      {
+        "time": "02:08",
+        "title": "02 · Ivory Signal — F# dorian"
+      },
+      {
+        "time": "04:58",
+        "title": "03 · Fading Blue Hour — E aeolian"
+      },
+      {
+        "time": "07:47",
+        "title": "04 · Solar Gold Dust — D aeolian"
+      },
+      {
+        "time": "09:55",
+        "title": "05 · Electric Motion — A aeolian"
+      },
+      {
+        "time": "13:18",
+        "title": "06 · Ocean Terrace — G aeolian"
+      }
+    ],
+    "timestamp": "2026-12-05T17:48:49.756427+00:00"
   }
 ]
