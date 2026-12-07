@@ -291,5 +291,48 @@
       }
     ],
     "timestamp": "2026-12-06T17:45:20.921431+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261207_222320.mp4",
+    "youtube_id": "m-ZAqaBrZWI",
+    "youtube_url": "https://youtu.be/m-ZAqaBrZWI",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic Techno Mix | Golden Hour Nights · Live DJ Console Set (1080p)",
+    "piece_title": "Golden Hour Nights",
+    "seed": 338415712,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Midnight After Hours — D dorian"
+      },
+      {
+        "time": "01:44",
+        "title": "02 · Satin Transit — A ionian"
+      },
+      {
+        "time": "04:09",
+        "title": "03 · Neon Drive — G dorian"
+      },
+      {
+        "time": "06:55",
+        "title": "04 · Nova Daydream — F dorian"
+      },
+      {
+        "time": "09:38",
+        "title": "05 · Scarlet Arcade — C dorian"
+      },
+      {
+        "time": "11:11",
+        "title": "06 · Nova Night Shift — Bb dorian"
+      },
+      {
+        "time": "13:33",
+        "title": "07 · Fading Gold Dust — D dorian"
+      }
+    ],
+    "timestamp": "2026-12-07T22:28:37.074851+00:00"
   }
 ]
