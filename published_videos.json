@@ -334,5 +334,48 @@
       }
     ],
     "timestamp": "2026-12-07T22:28:37.074851+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261208_210403.mp4",
+    "youtube_id": "VUum7K5yx48",
+    "youtube_url": "https://youtu.be/VUum7K5yx48",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic Techno Mix | Nightfall Drives · Live DJ Console Set (1080p)",
+    "piece_title": "Nightfall Drives",
+    "seed": 501445841,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Tokyo Neon Rain — Bb aeolian"
+      },
+      {
+        "time": "01:43",
+        "title": "02 · Fading Skyline — F aeolian"
+      },
+      {
+        "time": "04:23",
+        "title": "03 · Velvet Blue Hour — Eb aeolian"
+      },
+      {
+        "time": "06:38",
+        "title": "04 · Neon Open Skies — C# dorian"
+      },
+      {
+        "time": "09:18",
+        "title": "05 · Fading Transit — Ab aeolian"
+      },
+      {
+        "time": "11:02",
+        "title": "06 · Paris Skyline — F# ionian"
+      },
+      {
+        "time": "13:26",
+        "title": "07 · Violet Rooms — Bb aeolian"
+      }
+    ],
+    "timestamp": "2026-12-08T21:09:03.595393+00:00"
   }
 ]
