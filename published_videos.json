@@ -377,5 +377,48 @@
       }
     ],
     "timestamp": "2026-12-08T21:09:03.595393+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261209_235038.mp4",
+    "youtube_id": "Xw0OkajPEic",
+    "youtube_url": "https://youtu.be/Xw0OkajPEic",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic House Mix | Velvet Sessions · Live DJ Console Set (1080p)",
+    "piece_title": "Velvet Sessions",
+    "seed": 1069961628,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Tidal After Hours — A aeolian"
+      },
+      {
+        "time": "01:51",
+        "title": "02 · Paris Signal — E dorian"
+      },
+      {
+        "time": "04:13",
+        "title": "03 · Tokyo Daydream — D aeolian"
+      },
+      {
+        "time": "07:04",
+        "title": "04 · Tokyo Horizon — C aeolian"
+      },
+      {
+        "time": "09:53",
+        "title": "05 · Crystal Garden — G aeolian"
+      },
+      {
+        "time": "11:29",
+        "title": "06 · Satin Open Skies — F aeolian"
+      },
+      {
+        "time": "14:04",
+        "title": "07 · Cosmic Fever — A aeolian"
+      }
+    ],
+    "timestamp": "2026-12-09T23:59:11.265303+00:00"
   }
 ]
