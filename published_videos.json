@@ -420,5 +420,48 @@
       }
     ],
     "timestamp": "2026-12-09T23:59:11.265303+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261211_021448.mp4",
+    "youtube_id": "r8vwPPl6clw",
+    "youtube_url": "https://youtu.be/r8vwPPl6clw",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic Techno Mix | Golden Hour Motions · Live DJ Console Set (1080p)",
+    "piece_title": "Golden Hour Motions",
+    "seed": 240878009,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Golden Bloom — E aeolian"
+      },
+      {
+        "time": "01:57",
+        "title": "02 · Velvet Arcade — B ionian"
+      },
+      {
+        "time": "04:51",
+        "title": "03 · Amber Pulse — A aeolian"
+      },
+      {
+        "time": "06:23",
+        "title": "04 · Distant Fever — G aeolian"
+      },
+      {
+        "time": "09:08",
+        "title": "05 · Paris Reverie — D aeolian"
+      },
+      {
+        "time": "10:53",
+        "title": "06 · Electric Signal — C aeolian"
+      },
+      {
+        "time": "13:32",
+        "title": "07 · Satin Circuit — E aeolian"
+      }
+    ],
+    "timestamp": "2026-12-11T02:23:22.214329+00:00"
   }
 ]
