@@ -545,5 +545,44 @@
       }
     ],
     "timestamp": "2026-12-13T00:57:01.036082+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261214_002457.mp4",
+    "youtube_id": "-grp273tXyA",
+    "youtube_url": "https://youtu.be/-grp273tXyA",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic House Mix | Chrome Departures · Live DJ Console Set (1080p)",
+    "piece_title": "Chrome Departures",
+    "seed": 1975233087,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Polar Low Tide — B dorian"
+      },
+      {
+        "time": "02:06",
+        "title": "02 · Satin Fever — F# dorian"
+      },
+      {
+        "time": "04:57",
+        "title": "03 · Hidden Horizon — E dorian"
+      },
+      {
+        "time": "08:06",
+        "title": "04 · Tokyo Voyage — D aeolian"
+      },
+      {
+        "time": "10:15",
+        "title": "05 · Velvet Rivers — A dorian"
+      },
+      {
+        "time": "13:20",
+        "title": "06 · Midnight Daydream — G dorian"
+      }
+    ],
+    "timestamp": "2026-12-14T00:31:35.693701+00:00"
   }
 ]
