@@ -584,5 +584,48 @@
       }
     ],
     "timestamp": "2026-12-14T00:31:35.693701+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261215_055858.mp4",
+    "youtube_id": "QltHvGZge04",
+    "youtube_url": "https://youtu.be/QltHvGZge04",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Deep House Mix | Midnight Frequencies · Live DJ Console Set (1080p)",
+    "piece_title": "Midnight Frequencies",
+    "seed": 1570755962,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Scarlet Horizon — C aeolian"
+      },
+      {
+        "time": "01:51",
+        "title": "02 · Solar Pulse — G ionian"
+      },
+      {
+        "time": "04:12",
+        "title": "03 · Lunar Night Shift — F aeolian"
+      },
+      {
+        "time": "06:55",
+        "title": "04 · Cosmic Waves — Eb aeolian"
+      },
+      {
+        "time": "09:34",
+        "title": "05 · Velvet Low Tide — Bb aeolian"
+      },
+      {
+        "time": "10:58",
+        "title": "06 · Neon Signal — Ab aeolian"
+      },
+      {
+        "time": "13:31",
+        "title": "07 · Glass Rooms — C dorian"
+      }
+    ],
+    "timestamp": "2026-12-15T06:05:30.763621+00:00"
   }
 ]
