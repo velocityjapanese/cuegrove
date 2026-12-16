@@ -670,5 +670,44 @@
       }
     ],
     "timestamp": "2026-12-16T04:09:21.171818+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261216_191446.mp4",
+    "youtube_id": "Ey71R9X7yss",
+    "youtube_url": "https://youtu.be/Ey71R9X7yss",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic Techno Mix | Nightfall Transmissions · Live DJ Console Set (1080p)",
+    "piece_title": "Nightfall Transmissions",
+    "seed": 1080495628,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Burning Bloom — Bb dorian"
+      },
+      {
+        "time": "02:00",
+        "title": "02 · Burning Circuit — F dorian"
+      },
+      {
+        "time": "04:43",
+        "title": "03 · Electric Night Shift — Eb dorian"
+      },
+      {
+        "time": "07:59",
+        "title": "04 · Silver Pulse — C# aeolian"
+      },
+      {
+        "time": "10:00",
+        "title": "05 · Paris Signal — Ab dorian"
+      },
+      {
+        "time": "13:09",
+        "title": "06 · Static Avenue — F# dorian"
+      }
+    ],
+    "timestamp": "2026-12-16T19:23:17.146558+00:00"
   }
 ]
