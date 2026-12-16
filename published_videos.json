@@ -627,5 +627,48 @@
       }
     ],
     "timestamp": "2026-12-15T06:05:30.763621+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261216_040211.mp4",
+    "youtube_id": "PyCjE0FVIYo",
+    "youtube_url": "https://youtu.be/PyCjE0FVIYo",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic Techno Mix | Golden Hour Sessions · Live DJ Console Set (1080p)",
+    "piece_title": "Golden Hour Sessions",
+    "seed": 1149727985,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Crystal First Light — E dorian"
+      },
+      {
+        "time": "01:47",
+        "title": "02 · Chrome Transit — B dorian"
+      },
+      {
+        "time": "04:32",
+        "title": "03 · Violet Low Tide — A dorian"
+      },
+      {
+        "time": "06:44",
+        "title": "04 · Ivory Fever — G dorian"
+      },
+      {
+        "time": "09:23",
+        "title": "05 · Polar Lights — D dorian"
+      },
+      {
+        "time": "11:10",
+        "title": "06 · Hidden Empire — C dorian"
+      },
+      {
+        "time": "13:37",
+        "title": "07 · Endless Open Skies — E dorian"
+      }
+    ],
+    "timestamp": "2026-12-16T04:09:21.171818+00:00"
   }
 ]
