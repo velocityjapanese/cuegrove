@@ -709,5 +709,48 @@
       }
     ],
     "timestamp": "2026-12-16T19:23:17.146558+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261217_153307.mp4",
+    "youtube_id": "nW5UQVAev0g",
+    "youtube_url": "https://youtu.be/nW5UQVAev0g",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic House Mix | Tidal Rituals · Live DJ Console Set (1080p)",
+    "piece_title": "Tidal Rituals",
+    "seed": 413642182,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Tokyo First Light — D aeolian"
+      },
+      {
+        "time": "01:36",
+        "title": "02 · Endless Current — A ionian"
+      },
+      {
+        "time": "04:10",
+        "title": "03 · Static First Light — G aeolian"
+      },
+      {
+        "time": "06:34",
+        "title": "04 · Amber Circuit — F aeolian"
+      },
+      {
+        "time": "09:08",
+        "title": "05 · Distant Drive — C aeolian"
+      },
+      {
+        "time": "10:58",
+        "title": "06 · Tidal Blue Hour — Bb aeolian"
+      },
+      {
+        "time": "13:18",
+        "title": "07 · Burning Fever — D aeolian"
+      }
+    ],
+    "timestamp": "2026-12-17T15:39:52.422022+00:00"
   }
 ]
