@@ -752,5 +752,48 @@
       }
     ],
     "timestamp": "2026-12-17T15:39:52.422022+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261218_153224.mp4",
+    "youtube_id": "ePFvLlGtYIE",
+    "youtube_url": "https://youtu.be/ePFvLlGtYIE",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Lo-Fi House Mix | Silver Rituals · Live DJ Console Set (1080p)",
+    "piece_title": "Silver Rituals",
+    "seed": 9235550,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Ocean Fever — D aeolian"
+      },
+      {
+        "time": "01:41",
+        "title": "02 · Tidal Slow Motion — A aeolian"
+      },
+      {
+        "time": "04:17",
+        "title": "03 · Crystal Sequence — G ionian"
+      },
+      {
+        "time": "06:38",
+        "title": "04 · Distant Signal — F aeolian"
+      },
+      {
+        "time": "09:24",
+        "title": "05 · Golden Circuit — C aeolian"
+      },
+      {
+        "time": "11:10",
+        "title": "06 · Solar Daydream — Bb ionian"
+      },
+      {
+        "time": "13:38",
+        "title": "07 · Burning Circuit — D ionian"
+      }
+    ],
+    "timestamp": "2026-12-18T15:40:49.600190+00:00"
   }
 ]
