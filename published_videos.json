@@ -795,5 +795,48 @@
       }
     ],
     "timestamp": "2026-12-18T15:40:49.600190+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261219_145030.mp4",
+    "youtube_id": "_fK3hTGycnA",
+    "youtube_url": "https://youtu.be/_fK3hTGycnA",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Progressive Breaks Mix | Nightfall Horizons · Live DJ Console Set (1080p)",
+    "piece_title": "Nightfall Horizons",
+    "seed": 1002861010,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Paris Arcade — E dorian"
+      },
+      {
+        "time": "01:52",
+        "title": "02 · Ivory Soft Focus — B dorian"
+      },
+      {
+        "time": "04:11",
+        "title": "03 · Distant Transit — A dorian"
+      },
+      {
+        "time": "07:01",
+        "title": "04 · Ocean District — G dorian"
+      },
+      {
+        "time": "09:37",
+        "title": "05 · Fading Arcade — D dorian"
+      },
+      {
+        "time": "11:11",
+        "title": "06 · Lunar After Hours — C dorian"
+      },
+      {
+        "time": "13:40",
+        "title": "07 · Midnight Open Skies — E dorian"
+      }
+    ],
+    "timestamp": "2026-12-19T14:57:27.288728+00:00"
   }
 ]
