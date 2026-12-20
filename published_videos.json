@@ -838,5 +838,48 @@
       }
     ],
     "timestamp": "2026-12-19T14:57:27.288728+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261220_150033.mp4",
+    "youtube_id": "n_pYkCaYUGY",
+    "youtube_url": "https://youtu.be/n_pYkCaYUGY",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Lo-Fi House Mix | Silver Drives · Live DJ Console Set (1080p)",
+    "piece_title": "Silver Drives",
+    "seed": 530025411,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Tidal Signal — Bb aeolian"
+      },
+      {
+        "time": "01:44",
+        "title": "02 · Paris Voyage — F aeolian"
+      },
+      {
+        "time": "04:39",
+        "title": "03 · Tidal Fever — Eb aeolian"
+      },
+      {
+        "time": "06:08",
+        "title": "04 · Tidal Horizon — C# aeolian"
+      },
+      {
+        "time": "09:00",
+        "title": "05 · Static Empire — Ab aeolian"
+      },
+      {
+        "time": "10:44",
+        "title": "06 · Static Gold Dust — F# aeolian"
+      },
+      {
+        "time": "13:18",
+        "title": "07 · Amber Fever — Bb aeolian"
+      }
+    ],
+    "timestamp": "2026-12-20T15:07:01.152922+00:00"
   }
 ]
