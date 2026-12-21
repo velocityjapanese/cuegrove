@@ -881,5 +881,48 @@
       }
     ],
     "timestamp": "2026-12-20T15:07:01.152922+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261221_183014.mp4",
+    "youtube_id": "FlsDr5YAg5c",
+    "youtube_url": "https://youtu.be/FlsDr5YAg5c",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Deep House Mix | Nightfall Departures · Live DJ Console Set (1080p)",
+    "piece_title": "Nightfall Departures",
+    "seed": 855223991,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Neon Bloom — B aeolian"
+      },
+      {
+        "time": "01:38",
+        "title": "02 · Velvet Low Tide — F# aeolian"
+      },
+      {
+        "time": "04:01",
+        "title": "03 · Amber Soft Focus — E aeolian"
+      },
+      {
+        "time": "06:41",
+        "title": "04 · Fading Gold Dust — D aeolian"
+      },
+      {
+        "time": "09:31",
+        "title": "05 · Neon First Light — A aeolian"
+      },
+      {
+        "time": "10:56",
+        "title": "06 · Violet Sequence — G aeolian"
+      },
+      {
+        "time": "13:18",
+        "title": "07 · Glass Slow Motion — B aeolian"
+      }
+    ],
+    "timestamp": "2026-12-21T18:37:02.123207+00:00"
   }
 ]
