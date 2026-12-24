@@ -967,5 +967,44 @@
       }
     ],
     "timestamp": "2026-12-22T16:36:24.628346+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261224_160223.mp4",
+    "youtube_id": "zgubbUcrPvc",
+    "youtube_url": "https://youtu.be/zgubbUcrPvc",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Electro House Mix | Velvet Rituals · Live DJ Console Set (1080p)",
+    "piece_title": "Velvet Rituals",
+    "seed": 888266039,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Ocean District — F dorian"
+      },
+      {
+        "time": "02:05",
+        "title": "02 · Golden Skyline — C dorian"
+      },
+      {
+        "time": "04:43",
+        "title": "03 · Crystal Voyage — Bb dorian"
+      },
+      {
+        "time": "07:53",
+        "title": "04 · Nova Empire — Ab dorian"
+      },
+      {
+        "time": "10:01",
+        "title": "05 · Scarlet Fever — Eb dorian"
+      },
+      {
+        "time": "13:13",
+        "title": "06 · Tidal Bloom — C# dorian"
+      }
+    ],
+    "timestamp": "2026-12-24T16:12:16.510413+00:00"
   }
 ]
