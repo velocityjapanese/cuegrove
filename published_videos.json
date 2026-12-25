@@ -1006,5 +1006,48 @@
       }
     ],
     "timestamp": "2026-12-24T16:12:16.510413+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261225_161110.mp4",
+    "youtube_id": "4VfSOyVXln0",
+    "youtube_url": "https://youtu.be/4VfSOyVXln0",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Electro House Mix | Chrome Drives · Live DJ Console Set (1080p)",
+    "piece_title": "Chrome Drives",
+    "seed": 1655640067,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Violet Neon Rain — Bb aeolian"
+      },
+      {
+        "time": "01:52",
+        "title": "02 · Electric Empire — F aeolian"
+      },
+      {
+        "time": "04:25",
+        "title": "03 · Distant Empire — Eb aeolian"
+      },
+      {
+        "time": "06:46",
+        "title": "04 · Glass Neon Rain — C# aeolian"
+      },
+      {
+        "time": "09:19",
+        "title": "05 · Tidal Skyline — Ab aeolian"
+      },
+      {
+        "time": "11:09",
+        "title": "06 · Tokyo Daydream — F# aeolian"
+      },
+      {
+        "time": "13:32",
+        "title": "07 · Ocean Open Skies — Bb aeolian"
+      }
+    ],
+    "timestamp": "2026-12-25T16:17:56.478392+00:00"
   }
 ]
