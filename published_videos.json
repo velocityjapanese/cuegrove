@@ -1049,5 +1049,48 @@
       }
     ],
     "timestamp": "2026-12-25T16:17:56.478392+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261226_152736.mp4",
+    "youtube_id": "g2qHnsRrry8",
+    "youtube_url": "https://youtu.be/g2qHnsRrry8",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Electro House Mix | Afterglow Horizons · Live DJ Console Set (1080p)",
+    "piece_title": "Afterglow Horizons",
+    "seed": 1038824781,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Endless Low Tide — G aeolian"
+      },
+      {
+        "time": "01:51",
+        "title": "02 · Solar Slow Motion — D aeolian"
+      },
+      {
+        "time": "04:42",
+        "title": "03 · Nova Open Skies — C aeolian"
+      },
+      {
+        "time": "06:22",
+        "title": "04 · Velvet Pulse — Bb aeolian"
+      },
+      {
+        "time": "09:12",
+        "title": "05 · Nova Soft Focus — F aeolian"
+      },
+      {
+        "time": "11:08",
+        "title": "06 · Paris Daydream — Eb aeolian"
+      },
+      {
+        "time": "13:43",
+        "title": "07 · Polar Avenue — G aeolian"
+      }
+    ],
+    "timestamp": "2026-12-26T15:36:13.349010+00:00"
   }
 ]
