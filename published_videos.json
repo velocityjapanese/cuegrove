@@ -1092,5 +1092,48 @@
       }
     ],
     "timestamp": "2026-12-26T15:36:13.349010+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261227_154907.mp4",
+    "youtube_id": "DaoT0BOF3H4",
+    "youtube_url": "https://youtu.be/DaoT0BOF3H4",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Future Garage Mix | Electric Frequencies · Live DJ Console Set (1080p)",
+    "piece_title": "Electric Frequencies",
+    "seed": 820078249,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Static Pulse — A aeolian"
+      },
+      {
+        "time": "01:44",
+        "title": "02 · Violet District — E aeolian"
+      },
+      {
+        "time": "04:27",
+        "title": "03 · Hidden Avenue — D aeolian"
+      },
+      {
+        "time": "06:42",
+        "title": "04 · Satin Reverie — C aeolian"
+      },
+      {
+        "time": "09:22",
+        "title": "05 · Neon Avenue — G aeolian"
+      },
+      {
+        "time": "11:09",
+        "title": "06 · Amber Lights — F aeolian"
+      },
+      {
+        "time": "13:29",
+        "title": "07 · Satin Horizon — A aeolian"
+      }
+    ],
+    "timestamp": "2026-12-27T15:56:05.192580+00:00"
   }
 ]
