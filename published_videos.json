@@ -1135,5 +1135,44 @@
       }
     ],
     "timestamp": "2026-12-27T15:56:05.192580+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261228_194012.mp4",
+    "youtube_id": "4AeZ1AuOy3w",
+    "youtube_url": "https://youtu.be/4AeZ1AuOy3w",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Lo-Fi House Mix | Aurora Motions · Live DJ Console Set (1080p)",
+    "piece_title": "Aurora Motions",
+    "seed": 386428131,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Velvet District — F aeolian"
+      },
+      {
+        "time": "02:00",
+        "title": "02 · Tidal Skyline — C aeolian"
+      },
+      {
+        "time": "04:40",
+        "title": "03 · Paris Rivers — Bb dorian"
+      },
+      {
+        "time": "07:29",
+        "title": "04 · Ocean Empire — Ab aeolian"
+      },
+      {
+        "time": "09:29",
+        "title": "05 · Fading Signal — Eb aeolian"
+      },
+      {
+        "time": "12:53",
+        "title": "06 · Glass Empire — C# aeolian"
+      }
+    ],
+    "timestamp": "2026-12-28T19:47:02.832404+00:00"
   }
 ]
