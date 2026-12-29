@@ -1174,5 +1174,44 @@
       }
     ],
     "timestamp": "2026-12-28T19:47:02.832404+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261229_165445.mp4",
+    "youtube_id": "UabMZKyYKeM",
+    "youtube_url": "https://youtu.be/UabMZKyYKeM",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Melodic House Mix | Aurora Nights · Live DJ Console Set (1080p)",
+    "piece_title": "Aurora Nights",
+    "seed": 1510367703,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Nova Bloom — B aeolian"
+      },
+      {
+        "time": "02:04",
+        "title": "02 · Cosmic Signal — F# aeolian"
+      },
+      {
+        "time": "04:56",
+        "title": "03 · Chrome Empire — E aeolian"
+      },
+      {
+        "time": "07:45",
+        "title": "04 · Nova Sequence — D aeolian"
+      },
+      {
+        "time": "09:52",
+        "title": "05 · Scarlet Empire — A aeolian"
+      },
+      {
+        "time": "13:15",
+        "title": "06 · Hidden Transit — G aeolian"
+      }
+    ],
+    "timestamp": "2026-12-29T17:02:30.450784+00:00"
   }
 ]
