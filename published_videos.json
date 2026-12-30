@@ -1213,5 +1213,48 @@
       }
     ],
     "timestamp": "2026-12-29T17:02:30.450784+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261230_164444.mp4",
+    "youtube_id": "XmVWrPi9na4",
+    "youtube_url": "https://youtu.be/XmVWrPi9na4",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Future Garage Mix | Neon Rituals · Live DJ Console Set (1080p)",
+    "piece_title": "Neon Rituals",
+    "seed": 1551999075,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Distant Transit — C aeolian"
+      },
+      {
+        "time": "01:41",
+        "title": "02 · Violet Neon Rain — G aeolian"
+      },
+      {
+        "time": "04:18",
+        "title": "03 · Hidden Mirage — F dorian"
+      },
+      {
+        "time": "06:29",
+        "title": "04 · Burning District — Eb aeolian"
+      },
+      {
+        "time": "09:07",
+        "title": "05 · Burning Gold Dust — Bb aeolian"
+      },
+      {
+        "time": "10:52",
+        "title": "06 · Scarlet After Hours — Ab aeolian"
+      },
+      {
+        "time": "13:15",
+        "title": "07 · Paris First Light — C dorian"
+      }
+    ],
+    "timestamp": "2026-12-30T16:51:32.214885+00:00"
   }
 ]
