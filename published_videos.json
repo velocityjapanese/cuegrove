@@ -1256,5 +1256,48 @@
       }
     ],
     "timestamp": "2026-12-30T16:51:32.214885+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20261231_165558.mp4",
+    "youtube_id": "k24hjoTohlM",
+    "youtube_url": "https://youtu.be/k24hjoTohlM",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Future Garage Mix | Aurora Currents · Live DJ Console Set (1080p)",
+    "piece_title": "Aurora Currents",
+    "seed": 1778844206,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Burning Voyage — C dorian"
+      },
+      {
+        "time": "01:56",
+        "title": "02 · Hidden Avenue — G ionian"
+      },
+      {
+        "time": "04:47",
+        "title": "03 · Electric Garden — F dorian"
+      },
+      {
+        "time": "06:14",
+        "title": "04 · Scarlet Waves — Eb aeolian"
+      },
+      {
+        "time": "09:04",
+        "title": "05 · Amber Voyage — Bb aeolian"
+      },
+      {
+        "time": "10:48",
+        "title": "06 · Static Neon Rain — Ab dorian"
+      },
+      {
+        "time": "13:25",
+        "title": "07 · Violet Soft Focus — C aeolian"
+      }
+    ],
+    "timestamp": "2026-12-31T17:03:07.938736+00:00"
   }
 ]
