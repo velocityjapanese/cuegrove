@@ -1299,5 +1299,44 @@
       }
     ],
     "timestamp": "2026-12-31T17:03:07.938736+00:00"
+  },
+  {
+    "video_file": "CueGrove_15min_20270101_170218.mp4",
+    "youtube_id": "Lq-hJxjszkw",
+    "youtube_url": "https://youtu.be/Lq-hJxjszkw",
+    "short_id": null,
+    "short_url": null,
+    "facebook_id": null,
+    "facebook_url": null,
+    "title": "15 Min Lo-Fi House Mix | Tidal Frequencies · Live DJ Console Set (1080p)",
+    "piece_title": "Tidal Frequencies",
+    "seed": 1623865328,
+    "chapters": [
+      {
+        "time": "00:00",
+        "title": "01 · Distant Daydream — A aeolian"
+      },
+      {
+        "time": "02:04",
+        "title": "02 · Neon Silhouette — E aeolian"
+      },
+      {
+        "time": "04:41",
+        "title": "03 · Ivory Terrace — D aeolian"
+      },
+      {
+        "time": "07:55",
+        "title": "04 · Fading Rivers — C aeolian"
+      },
+      {
+        "time": "10:00",
+        "title": "05 · Amber Empire — G aeolian"
+      },
+      {
+        "time": "13:04",
+        "title": "06 · Lunar Voyage — F aeolian"
+      }
+    ],
+    "timestamp": "2027-01-01T17:10:47.436358+00:00"
   }
 ]
